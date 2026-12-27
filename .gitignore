@@ -1,0 +1,4 @@
+# 忽略本地原始素材目录（所有展示图与简历预览图已内嵌至 index.html / resume.html，避免上传未裁剪原图或废弃截图）
+assets/
+.DS_Store
+Thumbs.db
