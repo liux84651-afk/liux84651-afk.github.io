@@ -275,13 +275,13 @@
 
       <div class="entry">
         <div class="entry-head">
-          <span class="entry-org">可溯源学术情报研究 Agent（LangGraph 混合工作流与双轨评测 | GitHub 开源）</span>
+          <span class="entry-org">可溯源学术情报研究 Agent（GitHub 开源 · 在线可体验）</span>
           <span class="entry-date">2026.12</span>
         </div>
         <ul class="bullets">
-          <li><span class="lead">混合架构与产品闭环</span>：针对科研调研场景下模型易编造 DOI 与定性定量割裂痛点，基于 LangGraph 设计「ReAct 自主检索 + verify_citations 强制引用核查」混合工作流及多会话 Streamlit 流式工作台；封装 OpenAlex 布尔/标题检索、Python 统计、arXiv 备用检索等 4 个工具并开源。</li>
-          <li><span class="lead">双轨评测与组件级调优</span>：构建 L1–L4 端到端防幻觉评测集（10/10 通过，累计输出 253/253 真实 DOI 零编造）与 80 篇核心论文组件级检索基准（单次评测 Token 较端到端 ↓92.6%）；基于 Error Analysis 提炼词形与限定词解耦规则，将核心论文召回率由 71.2% 提升至 83.8%（主题达标率 60% → 90%）。</li>
-          <li><span class="lead">异常兜底与检索降噪</span>：引入结构化错误协议区分 0 召回与 429 限流并自动切换 arXiv 备用源，限流空转场景轮次 ↓66.7%、延迟 ↓59.3%、Token ↓69.8%；优化布尔短语匹配后，垂直主题噪声池由 28,497 篇精准收敛至 626 篇（↓97.8%）。</li>
+          <li><span class="lead">产品设计与防幻觉</span>：针对大模型做科研调研易编造参考文献和 DOI 以及大模型搜索黑箱化的痛点，基于 LangGraph 搭建「自主检索 + 引用自动核查」流程，只有真实查到的文献才允许输出；配套网页工作台（支持多轮追问、浏览器本地留存历史、一键导出简报）并开源上线。</li>
+          <li><span class="lead">检索策略与异常兜底</span>：接入 OpenAlex 与 arXiv 双数据源及 Python 统计工具；针对模糊检索噪声大、精确短语易漏检的问题，设计「双引号短语 + 同义词 OR」检索策略（垂直主题无关文献由 28,497 篇收敛至 626 篇，定量统计恢复可用）；接口限流时自动停止重试并切换备用源，无效等待与 Token 消耗分别降低 59.3% / 69.8%。</li>
+          <li><span class="lead">评测体系与 Prompt 迭代</span>：先构建 10 题通用评测集检验基础能力与防幻觉表现（10/10 通过，累计 253/253 条 DOI 零编造）；再设计检索专项评测集，检验能否找全 10 个主题各自核验的 8 篇核心论文，基于漏检 Bad Case 优化 Prompt 与检索参数，将核心论文召回率从 71.2% 提升至 83.8%（主题达标率 60% → 90%）。</li>
         </ul>
       </div>
 
